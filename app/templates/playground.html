@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-container">
+  <h1 class="title">Model Benchmark Playground</h1>
+
+  <form method="post" class="benchmark-form">
+    {% csrf_token %}
+
+    <!-- Text -->
+    <h4 class="section-title">Input Text</h4>
+    <textarea 
+      name="user_input" 
+      placeholder="Enter your sentence... (e.g. Go behind the red box)" 
+      rows="1">{{ user_input }}</textarea>
+
+    <!-- Prompt -->
+    <h4 class="section-title">Prompt</h4>
+    <textarea 
+      name="prompt_text" 
+      rows="7">{% if prompt_input %}{{ prompt_input }}{% else %}{{ default_prompt }}{% endif %}</textarea>
+
+    <!-- Model -->
+    <h4 class="section-title">Model</h4>
+    {% include "components/model_select.html" %}
+
+    <button type="submit" class="btn-primary">Run Benchmark</button>
+  </form>
+
+  <!-- Results -->
+  <div class="results">
+    {% for result in results %}
+      {% include "components/result_card.html" with result=result %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

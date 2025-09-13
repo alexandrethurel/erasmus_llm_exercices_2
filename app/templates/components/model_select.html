@@ -1,0 +1,7 @@
+<select name="model" class="model-select">
+  {% for name, price in models.items %}
+    <option value="{{ name }}" {% if name == request.POST.model %}selected{% endif %}>
+      {{ name }} — {{ price }} $/ 1K tokens
+    </option>
+  {% endfor %}
+</select>
